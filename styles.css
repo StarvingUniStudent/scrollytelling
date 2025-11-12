@@ -1,0 +1,934 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #1e3a5f 0%, #2d4a6f 25%, #3d2f5f 50%, #2d1b4e 75%, #1a1b3d 100%);
+}
+
+/* Starfield */
+.starfield {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background-color: white;
+    pointer-events: none;
+}
+
+/* Shooting Stars */
+.shooting-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.shooting-star {
+    position: absolute;
+    height: 2px;
+    width: 48px;
+    background: linear-gradient(to right, transparent, white, transparent);
+    left: -50px;
+    transform: rotate(-45deg);
+    opacity: 0.6;
+    animation: shoot 5s ease-in-out infinite;
+}
+
+@keyframes shoot {
+    0% { 
+        left: -50px; 
+        top: 0%; 
+        opacity: 1; 
+    }
+    70% { 
+        opacity: 1; 
+    }
+    100% { 
+        left: 100%; 
+        top: 50%; 
+        opacity: 0; 
+    }
+}
+
+/* Hero Content */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 2rem;
+    max-width: 64rem;
+}
+
+.moon-icon {
+    margin-bottom: 2rem;
+    display: inline-block;
+}
+
+.moon-icon svg {
+    color: #93c5fd;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.hero-title {
+    font-size: 6rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+}
+
+.hero-title-gradient {
+    font-size: 6rem;
+    font-weight: bold;
+    margin-bottom: 3rem;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-description {
+    font-size: 1.5rem;
+    color: #bfdbfe;
+    margin-bottom: 3rem;
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.start-button {
+    position: relative;
+    padding: 1rem 2rem;
+    background: linear-gradient(to right, #3b82f6, #9333ea);
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.start-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 25px -5px rgba(147, 51, 234, 0.5);
+}
+
+.start-button .chevron-down {
+    transition: transform 0.3s ease;
+}
+
+.start-button:hover .chevron-down {
+    transform: translateY(4px);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #93c5fd;
+    opacity: 0.7;
+    animation: bounce 2s infinite;
+}
+
+.scroll-text {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+@keyframes bounce {
+    0%, 100% { 
+        transform: translate(-50%, 0); 
+    }
+    50% { 
+        transform: translate(-50%, 10px); 
+    }
+}
+
+/* Fade In Animations */
+.fade-in-up-1 {
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.fade-in-up-2 {
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.fade-in-up-3 {
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.fade-in-up-4 {
+    animation: fadeInUp 1s ease-out 0.8s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Twinkle Animation for Stars */
+@keyframes twinkle {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(1); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.2); 
+    }
+}
+
+/* Transition Section - Falling Asleep Effect */
+.transition-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #1a1b3d 0%, #0f1020 100%);
+    overflow: hidden;
+}
+
+.transition-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 2rem;
+    max-width: 60rem;
+    width: 100%;
+}
+
+.transition-text {
+    opacity: 0;
+    transform: translateY(100px) scale(0.8);
+    transition: none;
+    will-change: transform, opacity;
+}
+
+.transition-text p {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #bfdbfe;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 20px rgba(102, 126, 234, 0.3);
+    margin: 0;
+}
+
+/* Fade background darker as we go deeper */
+.transition-section:nth-of-type(2) {
+    background: linear-gradient(to bottom, #0f1020 0%, #080913 100%);
+}
+
+.transition-section:nth-of-type(3) {
+    background: linear-gradient(to bottom, #080913 0%, #050609 100%);
+}
+
+.transition-section:nth-of-type(4) {
+    background: linear-gradient(to bottom, #050609 0%, #2d1b4e 100%);
+}
+
+/* Content Section */
+.content-section {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #2d1b4e 0%, #1a1b3d 100%);
+    padding: 4rem 0;
+}
+
+.timeline-container {
+    max-width: 95rem;
+    margin: 0 auto;
+    padding: 3rem 4rem;
+}
+
+.timeline-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12rem;
+    align-items: center;
+    margin-bottom: 3rem;
+    min-height: 80vh;
+}
+
+.timeline-info {
+    position: sticky;
+    top: 50%;
+    transform: translateY(-50%);
+    padding-right: 4rem;
+}
+
+.timeline-info .section-title {
+    text-align: left;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-info .section-description {
+    text-align: left;
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+/* Sleep Timeline */
+.timeline-stages-wrapper {
+    position: relative;
+}
+
+.timeline-stages {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 2rem 0;
+    width: 100%;
+}
+
+.timeline-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.timeline-stage:not(.active) {
+    opacity: 0.4;
+}
+
+.timeline-stage.active {
+    opacity: 1;
+    transform: translateY(0);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.stage-marker {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-stage.active .stage-marker {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px rgba(102, 126, 234, 0.6);
+}
+
+.stage-marker.awake {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-color: #f093fb;
+}
+
+.stage-marker.light-sleep {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+}
+
+.stage-marker.deeper-sleep {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border-color: #4facfe;
+}
+
+.stage-marker.deep-sleep {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    border-color: #43e97b;
+}
+
+.stage-marker.rem-sleep {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    border-color: #fa709a;
+}
+
+.stage-marker.wake-up {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    border-color: #ffecd2;
+}
+
+.stage-icon {
+    font-size: 1.5rem;
+}
+
+.stage-content {
+    text-align: left;
+    flex: 1;
+    width: 100%;
+}
+
+.stage-title {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 0.4rem;
+}
+
+.stage-time {
+    font-size: 0.8rem;
+    color: #93c5fd;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+}
+
+.stage-description {
+    font-size: 0.95rem;
+    color: #bfdbfe;
+    line-height: 1.5;
+}
+
+.timeline-note {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background: rgba(102, 126, 234, 0.1);
+    border-left: 4px solid #667eea;
+    border-radius: 0.5rem;
+    text-align: left;
+}
+
+.timeline-note p {
+    color: #bfdbfe;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.timeline-note strong {
+    color: white;
+}
+
+/* Cloud Transition Section */
+.cloud-transition-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(to bottom, #2d1b4e 0%, #1a1b3d 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cloud-image {
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/cloud.png'); /* Replace with your cloud PNG */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transform: translateY(100px) scale(0.8);
+    transition: none;
+    will-change: transform, opacity;
+}
+
+/* Detailed Sleep Stages Section */
+.detailed-stages-section {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #1a1b3d 0%, #2d3a5f 100%);
+    padding: 6rem 0;
+    display: flex;
+    align-items: center;
+}
+
+.detailed-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4rem 0 6rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Right Side Timeline */
+.side-timeline {
+    position: fixed;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+.side-timeline-track {
+    position: relative;
+    width: 3px;
+    height: 250px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+.side-timeline-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20%;
+    background: white;
+    border-radius: 2px;
+    transition: height 0.3s ease;
+}
+
+.side-timeline-markers {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.side-marker {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.side-marker.active {
+    background: white;
+    border-color: white;
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.marker-number,
+.marker-icon {
+    font-size: 0.875rem;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.side-marker.active .marker-number,
+.side-marker.active .marker-icon {
+    color: #1a1b3d;
+}
+
+/* Main Content - Full Width Left */
+.stage-content-wrapper {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 65rem;
+}
+
+.content-left {
+    position: relative;
+    color: white;
+    flex: 1;
+}
+
+.content-badge {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+.content-main-title {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+}
+
+.content-intro {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    margin-bottom: 4rem;
+    opacity: 0.95;
+    max-width: 50rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.tip-card {
+    background: transparent;
+}
+
+.tip-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.tip-description {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+/* Right Side Tips Cards - Now horizontal layout below content */
+.content-right {
+    display: none; /* Hidden by default */
+}
+
+#section-2 .content-right {
+    display: block;
+    position: relative; /* Changed from fixed */
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin-top: 4rem; /* Space above the tips section */
+}
+
+#section-2 .content-right.visible {
+    opacity: 1;
+}
+
+.tips-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.tips-cards-stack {
+    display: flex;
+    flex-direction: row; /* Changed to horizontal */
+    gap: 2rem; /* Space between cards */
+    width: 60vw;
+    justify-content: space-between;
+}
+
+.tips-card {
+    flex: 1; /* Equal width cards */
+    min-width: 0; /* Allow cards to shrink */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.tips-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-5px); /* Changed from translateX to translateY for horizontal layout */
+}
+
+.tips-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+}
+
+.tips-card-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #e0e7ff;
+    opacity: 0.95;
+}
+
+/* More Tips Button - REMOVED */
+/* Tips Popup - REMOVED */
+
+/* Floating Z's */
+.floating-z {
+    position: absolute;
+    font-size: 8rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    animation: float 4s ease-in-out infinite;
+}
+
+.z-1 {
+    right: -32%;
+    top: 15%;
+    animation-delay: 0s;
+}
+
+.z-2 {
+    right: -26%;
+    top: 45%;
+    font-size: 6rem;
+    animation-delay: 1.5s;
+}
+
+.z-3 {
+    right: -20%;
+    bottom: 20%;
+    font-size: 7rem;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+        opacity: 0.85;
+    }
+}
+
+/* Audio Control Button */
+.audio-toggle {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.audio-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.audio-toggle.muted {
+    opacity: 0.5;
+}
+
+.audio-toggle.muted #soundWaves {
+    display: none;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.section-description {
+    font-size: 1.25rem;
+    color: #bfdbfe;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .hero-title,
+    .hero-title-gradient {
+        font-size: 8rem;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.15;
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+        opacity: 0.25;
+    }
+}
+
+/* Responsive adjustments for detailed section */
+@media (max-width: 1024px) {
+    .tips-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .content-main-title {
+        font-size: 4rem;
+    }
+
+    .floating-z {
+        font-size: 6rem;
+    }
+
+    .z-2 {
+        font-size: 4rem;
+    }
+
+    .z-3 {
+        font-size: 5rem;
+    }
+    
+    /* Stack tips cards vertically on medium screens */
+    .tips-cards-stack {
+        flex-direction: column;
+    }
+
+    .content-right {
+        position: relative;
+        right: auto;
+        transform: none;
+        width: 100%;
+        margin-top: 3rem;
+    }
+
+    .stage-content-wrapper {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-title,
+    .hero-title-gradient {
+        font-size: 3rem;
+    }
+    
+    .hero-description {
+        font-size: 1.125rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .transition-text p {
+        font-size: 1.5rem;
+    }
+
+    .transition-content {
+        max-width: 90%;
+    }
+
+    .timeline-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .timeline-info {
+        position: relative;
+        top: 0;
+        padding-right: 0;
+    }
+
+    .timeline-info .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+    }
+
+    .timeline-info .section-description {
+        text-align: center;
+    }
+
+    .timeline-stage {
+        align-items: center;
+        text-align: center;
+    }
+
+    .stage-content {
+        text-align: center;
+    }
+
+    .detailed-container {
+        padding: 0 2rem;
+    }
+
+    .content-main-title {
+        font-size: 2.5rem;
+    }
+
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .side-timeline {
+        right: 1rem;
+    }
+
+    .floating-z {
+        display: none;
+    }
+}

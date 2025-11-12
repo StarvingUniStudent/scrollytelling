@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Cycles Scrollytelling Experience</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Section 0: Hero/Introduction -->
+    <section id="section-0" class="hero-section">
+        <!-- Animated Starfield -->
+        <div id="starfield" class="starfield"></div>
+        
+        <!-- Shooting stars effect -->
+        <div class="shooting-stars">
+            <div class="shooting-star" style="top: 20%; animation-delay: 2s;"></div>
+            <div class="shooting-star" style="top: 40%; animation-delay: 4s;"></div>
+            <div class="shooting-star" style="top: 60%; animation-delay: 6s;"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="hero-content">
+            <div class="moon-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+            </div>
+            
+            <h1 class="hero-title fade-in-up-1">8 Hours</h1>
+
+            <p class="hero-description fade-in-up-3">
+                Have you ever wondered why we need around 8 Hours of Sleep, Or what happens to our body in those 8 Hours?
+            </p>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <span class="scroll-text">Drift off to Sleep</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Transition Section: Falling Asleep -->
+    <section id="transition-section" class="transition-section">
+        <div class="transition-content">
+            <div class="transition-text" data-text="1">
+                <p>As your eyes grow heavy...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="transition-section">
+        <div class="transition-content">
+            <div class="transition-text" data-text="2">
+                <p>Your mind begins to drift...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="transition-section">
+        <div class="transition-content">
+            <div class="transition-text" data-text="3">
+                <p>And slowly, you sink into sleep.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Sleep Cycle Timeline -->
+    <section id="section-1" class="content-section">
+        <div class="timeline-container">
+            <div class="timeline-layout">
+                <!-- Left Side: Title and Description -->
+                <div class="timeline-info">
+                    <h2 class="section-title">Sleep Cycles</h2>
+                    <p class="section-description">
+                        When we fall asleep, and (hopefully) get around 8 hours of sleep, our body enters a sleep cycle that goes through 4 different sleep stages. Each sleep stage plays a vital role to ensure we wake up feeling refreshed, recovered and energised for the next day.
+                        <br>
+                        <br>
+                        These stages are split into two areas, Non-Rapid Eye Movement (NREM) and Rapid Eye Movement (REM) Sleep.
+                    </p>
+                </div>
+
+                <!-- Right Side: Timeline Stages -->
+                <div class="timeline-stages-wrapper">
+                    <div class="timeline-stages">
+
+                        <!-- Stage 1: Light Sleep -->
+                        <div class="timeline-stage" data-stage="1">
+                            <div class="stage-marker light-sleep">
+                                <div class="stage-icon">💤</div>
+                            </div>
+                            <div class="stage-content">
+                                <h3 class="stage-title">Stage 1: NREM Lightest Sleep</h3>
+                                <p class="stage-time">1-7 min</p>
+                                <p class="stage-description">The Lightest Sleep Stage. In this stage we are in the process of falling asleep, and preparing to enter the deeper sleep stages.</p>
+                            </div>
+                        </div>
+
+                        <!-- Stage 2: Deeper Light Sleep -->
+                        <div class="timeline-stage" data-stage="2">
+                            <div class="stage-marker deeper-sleep">
+                                <div class="stage-icon">🌙</div>
+                            </div>
+                            <div class="stage-content">
+                                <h3 class="stage-title">Stage 2: NREM Light Sleep</h3>
+                                <p class="stage-time">10-25 min</p>
+                                <p class="stage-description">This stage is still considered light sleep, but deeper than stage 1. In this stage, our body's activity slows down. This stages makes up most of our sleep.</p>
+                            </div>
+                        </div>
+
+                        <!-- Stage 3: Deep Sleep -->
+                        <div class="timeline-stage" data-stage="3">
+                            <div class="stage-marker deep-sleep">
+                                <div class="stage-icon">🌌</div>
+                            </div>
+                            <div class="stage-content">
+                                <h3 class="stage-title">Stage 3: NREM Deep Sleep</h3>
+                                <p class="stage-time">20-40 min</p>
+                                <p class="stage-description">Stage 3 is the deepest NREM sleep stage. This stage is crucial to ensure our sleep is restorative. Without it, our recovery and growth in our bodies will be affected negatively.</p>
+                            </div>
+                        </div>
+
+                        <!-- REM Sleep -->
+                        <div class="timeline-stage" data-stage="4">
+                            <div class="stage-marker rem-sleep">
+                                <div class="stage-icon">✨</div>
+                            </div>
+                            <div class="stage-content">
+                                <h3 class="stage-title">Stage 4: REM Sleep</h3>
+                                <p class="stage-time">10-60 min</p>
+                                <p class="stage-description">Stage 4, REM Sleep gets its name for how our eyes move rapidly during this stage. In this stage, it's common to experience lucid dreams, but also important for regulating functions like our memories, learning and our creativity. REM Sleep starts short, but lengthens throughout our sleep. </p>
+                            </div>
+                        </div>
+
+                        <!-- Wake Up -->
+                        <div class="timeline-stage" data-stage="5">
+                            <div class="stage-marker wake-up">
+                                <div class="stage-icon">☀️</div>
+                            </div>
+                            <div class="stage-content">
+                                <h3 class="stage-title">Wake Up</h3>
+                                <p class="stage-time">(Hopefully) 7-9 hours</p>
+                                <p class="stage-description">Ater around 8 hours of sleep, we go through 4-6 sleep cycles. With each cycle typically lasting 90 minutes, but factors like our sleep habits can affect this. And then our body's repeat the same thing at bedtime again!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-note">
+                <p>💡 <strong>Did you know?</strong> Not everyone needs 8 Hours of sleep? It is a recommened guideline for most people, but some people may need more or less!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cloud Transition -->
+    <section id="cloud-transition" class="cloud-transition-section">
+        <div class="cloud-image"></div>
+    </section>
+
+    <!-- Section 2: Detailed Sleep Stage - Stage 1 -->
+    <section id="section-2" class="detailed-stages-section">
+        <div class="detailed-container">
+            <!-- Right Side Timeline -->
+            <div class="side-timeline">
+                <div class="side-timeline-track">
+                    <div class="side-timeline-progress" id="sideTimelineProgress"></div>
+                </div>
+                <div class="side-timeline-markers">
+                    <div class="side-marker active" data-stage="1">
+                        <span class="marker-number">1</span>
+                    </div>
+                    <div class="side-marker" data-stage="2">
+                        <span class="marker-number">2</span>
+                    </div>
+                    <div class="side-marker" data-stage="3">
+                        <span class="marker-number">3</span>
+                    </div>
+                    <div class="side-marker" data-stage="4">
+                        <span class="marker-number">4</span>
+                    </div>
+                    <div class="side-marker" data-stage="5">
+                        <span class="marker-icon">☀️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="stage-content-wrapper">
+                <div class="content-left">
+                    <!-- Badge -->
+                    <div class="content-badge">NREM Stage 1: Lightest Sleep</div>
+                    
+                    <!-- Main Title -->
+                    <h2 class="content-main-title">Falling Asleep</h2>
+                    
+                    <!-- Introduction -->
+                    <p class="content-intro">
+                        Stage 1 of Non Rapid Eye Movement (NREM) sleep, our body is in the process of falling asleep. In this stage, we only stay here for around 5 minutes, making it the shortest stage in our sleep cycle. But also the stage we need to go through before reaching the deeper and more restorative sleep stages.
+                    </p>
+
+                    <!-- Decorative Z's -->
+                    <div class="floating-z z-1">Z</div>
+                    <div class="floating-z z-2">Z</div>
+                    <div class="floating-z z-3">Z</div>
+                    
+                    <!-- Sleep Tips Cards - Now inside content-left -->
+                    <div class="content-right">
+                        <h3 class="tips-section-title">Sleep tips to fall asleep faster</h3>
+                        
+                        <div class="tips-cards-stack">
+                            <div class="tips-card">
+                                <h4 class="tips-card-title">Consistent Sleep Schedule</h4>
+                                <p class="tips-card-text">Our body has an internal 24-hour clock called the circadian rhythm. Having a consistent sleep schedule helps regulate melatonin release, a sleep hormone that makes it easier for us fall asleep faster! 
+                                </p>
+                            </div>
+
+                            <div class="tips-card">
+                                <h4 class="tips-card-title">Reduce Screens before Bed</h4>
+                                <p class="tips-card-text">
+                                    When we use screens, we’re exposed to blue light, which slows melatonin release and makes it harder to fall or stay asleep. Instead, try swapping screen time for something relaxing before bed like listening to music, reading, or something else that limits screen time!
+                                </p>
+                            </div>
+
+                            <div class="tips-card">
+                                <h4 class="tips-card-title">Avoid Big Meals before Bed</h4>
+                                <p class="tips-card-text">
+                                    Try to have your last meal of the day 2-3 hours before laying in bed, especially if it's big. Having meals close to bedtime can lead to discomfort or issues like indigestion that can make it hard to sleep. 
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Popup - REMOVED -->
+    </section>
+
+    <!-- Background Audio -->
+    <audio id="backgroundAudio" loop>
+        <source src="assets/night-ambience-17064.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Audio Control Button -->
+    <button id="audioToggle" class="audio-toggle" aria-label="Toggle audio">
+        <svg id="audioIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path id="soundWaves" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
